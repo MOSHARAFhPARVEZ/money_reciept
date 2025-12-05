@@ -4,114 +4,193 @@
     <meta charset="UTF-8" />
     <title>Money Receipt</title>
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
       body {
         font-family: Arial, sans-serif;
         background: #ececec;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
         padding: 20px;
       }
+
       .receipt {
-        width: 1250px;
+        width: 210mm;
+        height: 148.5mm;
         background: #daf0ff;
         border: 2px solid #5a89b8;
-        padding: 35px 40px;
-        margin: auto;
+        padding: 8mm 10mm;
         position: relative;
         overflow: hidden;
+        box-sizing: border-box;
       }
 
-      /* 🔥 Watermark Logo */
+      /* Watermark Logo */
       .watermark {
         position: absolute;
-        top: 40%;
+        top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        opacity: 0.1;
-        width: 450px;
+        opacity: 0.08;
+        width: 280px;
         z-index: 0;
+        pointer-events: none;
       }
 
       .header-top {
         display: flex;
         align-items: center;
-        gap: 20px;
-        margin-bottom: 10px;
+        gap: 12px;
+        margin-bottom: 4px;
         z-index: 10;
         position: relative;
         justify-content: center;
       }
 
       .header-top img {
-        height: 80px;
+        height: 50px;
       }
 
       .receipt h1 {
         margin: 0;
-        font-size: 36px;
+        font-size: 22px;
         font-weight: 900;
         color: #002a52;
+        letter-spacing: 0.5px;
       }
+
       .subtitle {
         text-align: center;
-        margin-top: 3px;
-        font-size: 17px;
+        font-size: 11px;
         font-weight: bold;
+        line-height: 1.4;
+        z-index: 10;
+        position: relative;
       }
+
       .center-label {
         text-align: center;
         background: #5f4f9f;
         color: #fff;
         width: fit-content;
-        padding: 5px 22px;
-        margin: 15px auto;
-        font-size: 22px;
+        padding: 4px 18px;
+        margin: 8px auto;
+        font-size: 14px;
         font-weight: bold;
-        border-radius: 5px;
+        border-radius: 4px;
+        z-index: 10;
+        position: relative;
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 12px;
         z-index: 10;
         position: relative;
       }
 
       .row {
         display: flex;
-        margin-top: 12px;
-        font-size: 19px;
-        gap: 30px;
+        margin-top: 6px;
+        font-size: 12px;
+        gap: 15px;
         flex-wrap: nowrap;
         z-index: 10;
         position: relative;
+        align-items: baseline;
       }
+
       .row div {
         flex: 1;
         white-space: nowrap;
       }
+
       .line {
         border-bottom: 1px dotted #000;
         display: inline-block;
-        min-width: 240px;
+        min-width: 150px;
+        vertical-align: bottom;
       }
 
       .footer-sign {
-        margin-top: 45px;
+        position: absolute;
+        bottom: 8mm;
+        left: 10mm;
+        right: 10mm;
         display: flex;
         justify-content: space-between;
         text-align: center;
         font-weight: bold;
         z-index: 10;
-        position: relative;
       }
+
       .footer-sign div {
-        width: 24%;
-        border-top: 2px solid #000;
-        padding-top: 5px;
-        font-size: 18px;
+        width: 22%;
+        border-top: 1.5px solid #000;
+        padding-top: 4px;
+        font-size: 11px;
+      }
+
+      /* Print Styles - A4 Portrait, Receipt at Top */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+
+        html,
+        body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #fff !important;
+          width: 210mm;
+          height: 297mm;
+        }
+
+        body {
+          display: block;
+        }
+
+        .receipt {
+          width: 210mm !important;
+          height: 148.5mm !important;
+          padding: 8mm 10mm !important;
+          border: 2px solid #5a89b8;
+          margin: 0 !important;
+          box-sizing: border-box;
+          page-break-after: avoid;
+          page-break-inside: avoid;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .watermark {
+          opacity: 0.08 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .center-label {
+          background: #5f4f9f !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
       }
     </style>
   </head>
   <body>
     <div class="receipt">
-      <!-- 🔥 Middle Watermark -->
+      <!-- Watermark -->
       <img src="./123.png" class="watermark" />
 
-      <!-- 🔥 Header with logo + company name -->
+      <!-- Header with logo + company name -->
       <div class="header-top">
         <img src="./123.png" alt="" />
         <h1>DHAKA HEIGHTS PROPERTIES LTD.</h1>
@@ -123,16 +202,9 @@
         Mobile: +880 1740-193567, +880 1886-193564
       </div>
 
-      <div
-        style="
-          display: flex;
-          justify-content: space-between;
-          margin-top: 20px;
-          font-size: 19px;
-        "
-      >
-        <div>Sl. No. <span class="line">201</span></div>
-        <div>Date <span class="line"></span></div>
+      <div class="meta-row">
+        <div>Sl. No. <span class="line" style="min-width: 80px">201</span></div>
+        <div>Date <span class="line" style="min-width: 100px"></span></div>
       </div>
 
       <div class="center-label">Money Receipt</div>
@@ -140,59 +212,59 @@
       <div class="row">
         <div>
           Received with thanks from
-          <span class="line" style="min-width: 600px"></span>
+          <span class="line" style="min-width: 480px"></span>
         </div>
       </div>
 
       <div class="row">
-        <div>Mr./Ms. <span class="line" style="min-width: 400px"></span></div>
-      </div>
-
-      <div class="row">
-        <div style="flex: 2">
-          Project Name: <span class="line" style="min-width: 500px"></span>
-        </div>
-        <div>Plot No. <span class="line" style="min-width: 200px"></span></div>
-        <div>Flat No. <span class="line" style="min-width: 200px"></span></div>
-      </div>
-
-      <div class="row">
-        <div>Floor <span class="line"></span></div>
-        <div>Road <span class="line"></span></div>
-        <div>
-          Block/Sector <span class="line" style="min-width: 250px"></span>
-        </div>
+        <div>Mr./Ms. <span class="line" style="min-width: 300px"></span></div>
       </div>
 
       <div class="row">
         <div style="flex: 2">
-          By Cash/Cheque/ P/O No.
-          <span class="line" style="min-width: 400px"></span>
+          Project Name: <span class="line" style="min-width: 320px"></span>
         </div>
-        <div>Bank <span class="line" style="min-width: 200px"></span></div>
-        <div>Branch <span class="line" style="min-width: 200px"></span></div>
+        <div>Plot No. <span class="line" style="min-width: 100px"></span></div>
+        <div>Flat No. <span class="line" style="min-width: 100px"></span></div>
       </div>
 
       <div class="row">
-        <div>Date <span class="line" style="min-width: 300px"></span></div>
-        <div>Taka = <span class="line" style="min-width: 350px"></span></div>
-      </div>
-
-      <div class="row" style="margin-top: 18px">
+        <div>Floor <span class="line" style="min-width: 80px"></span></div>
+        <div>Road <span class="line" style="min-width: 80px"></span></div>
         <div>
-          Taka in word: <span class="line" style="min-width: 700px"></span>
+          Block/Sector <span class="line" style="min-width: 150px"></span>
         </div>
       </div>
 
-      <div class="row" style="margin-top: 18px">
+      <div class="row">
+        <div style="flex: 2">
+          By Cash/Cheque/P.O. No.
+          <span class="line" style="min-width: 280px"></span>
+        </div>
+        <div>Bank <span class="line" style="min-width: 120px"></span></div>
+        <div>Branch <span class="line" style="min-width: 120px"></span></div>
+      </div>
+
+      <div class="row">
+        <div>Date <span class="line" style="min-width: 180px"></span></div>
+        <div>Taka = <span class="line" style="min-width: 250px"></span></div>
+      </div>
+
+      <div class="row" style="margin-top: 8px">
+        <div>
+          Taka in word: <span class="line" style="min-width: 520px"></span>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 8px">
         <div>
           Total Received (with Previous) Amount:
-          <span class="line" style="min-width: 650px"></span>
+          <span class="line" style="min-width: 420px"></span>
         </div>
       </div>
 
-      <div class="row" style="margin-top: 18px">
-        <div>Comments: <span class="line" style="min-width: 750px"></span></div>
+      <div class="row" style="margin-top: 8px">
+        <div>Comments: <span class="line" style="min-width: 540px"></span></div>
       </div>
 
       <div class="footer-sign">
